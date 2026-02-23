@@ -1,16 +1,17 @@
 ---
 id: TASK-1
 title: Fix ServiceLoader dual-locking synchronization strategy
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-02-23 22:39'
-updated_date: '2026-02-23 22:55'
+updated_date: '2026-02-23 23:49'
 labels:
   - thread-safety
 dependencies: []
 references:
   - src/main/java/org/jboss/ws/api/util/ServiceLoader.java
 priority: medium
+ordinal: 1000
 ---
 
 ## Description
