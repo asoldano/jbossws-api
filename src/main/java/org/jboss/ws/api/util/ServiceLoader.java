@@ -26,7 +26,6 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.security.AccessController;
 import java.security.PrivilegedAction;
-import java.util.Collections;
 import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
@@ -51,10 +50,11 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class ServiceLoader
 {
    /**
-    * A synchronized weak hash map that keeps factory names retrieved using Service API (META-INF/services/*) for each classloader.
+    * A weak hash map that keeps factory names retrieved using Service API (META-INF/services/*) for each classloader.
     * Weak keys are used to remove entries when classloaders are garbage collected; values are service-property-name -> factory name maps.
+    * All access to this map is guarded by {@code synchronized (serviceMap)}.
     */
-   private static Map<ClassLoader, Map<String, String>> serviceMap = Collections.synchronizedMap(new WeakHashMap<ClassLoader, Map<String, String>>());
+   private static final Map<ClassLoader, Map<String, String>> serviceMap = new WeakHashMap<>();
    
    /**
     * Constructor.
